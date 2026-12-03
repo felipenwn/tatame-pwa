@@ -5,10 +5,32 @@
     "description": "Testes CRUD da API publicada. Execute a collection na ordem para criar os dados temporarios e remove-los no final.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
   "variable": [
     {
       "key": "baseUrl",
       "value": "https://tatame-api-qc0d.onrender.com"
+    },
+    {
+      "key": "email_login",
+      "value": "felipe.admin@tatame.com"
+    },
+    {
+      "key": "senha_login",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
     },
     {
       "key": "sufixo_teste",
@@ -58,7 +80,94 @@
       ]
     },
     {
-      "name": "2 - Praticantes",
+      "name": "2 - Autenticacao",
+      "item": [
+        {
+          "name": "Login administrador",
+          "auth": {
+            "type": "noauth"
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email_login}}\",\n  \"senha\": \"{{senha_login}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Login realizado', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const resposta = pm.response.json();",
+                  "    pm.expect(resposta.token).to.be.a('string');",
+                  "    pm.expect(resposta.usuario.tipo).to.eql('A');",
+                  "    pm.collectionVariables.set('token', resposta.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar minha conta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/usuario/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Conta do usuario autenticado recebida', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().email).to.eql(pm.collectionVariables.get('email_login'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Comprovar bloqueio sem token",
+          "auth": {
+            "type": "noauth"
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/praticante"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('A API bloqueia requisicao sem token', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "    pm.expect(pm.response.json().mensagem).to.eql('Token não informado');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 - Praticantes",
       "item": [
         {
           "name": "Criar praticante",
@@ -169,7 +278,7 @@
       ]
     },
     {
-      "name": "3 - Treinos",
+      "name": "4 - Treinos",
       "item": [
         {
           "name": "Criar treino",
@@ -280,7 +389,7 @@
       ]
     },
     {
-      "name": "4 - Presencas",
+      "name": "5 - Presencas",
       "item": [
         {
           "name": "Criar presenca",
@@ -391,7 +500,7 @@
       ]
     },
     {
-      "name": "5 - Limpeza",
+      "name": "6 - Limpeza",
       "item": [
         {
           "name": "Remover presenca de teste",
