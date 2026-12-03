@@ -1,3 +1,12 @@
+create table usuarios (
+    codigo serial not null primary key,
+    nome varchar(50) not null,
+    email varchar(80) not null unique,
+    senha varchar(100) not null,
+    tipo char(1) not null,
+    check (tipo = 'A' or tipo = 'U')
+);
+
 create table praticantes (
     codigo serial not null primary key,
     nome varchar(50) not null,

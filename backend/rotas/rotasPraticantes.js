@@ -6,8 +6,11 @@ const {
     removerPraticante,
     buscarPraticantePorCodigo
 } = require('../controladores/praticanteControlador')
+const { autenticar, somenteAdministrador } = require('../intermediarios/autenticacao')
 
 const rotasPraticantes = new Router()
+
+rotasPraticantes.use(autenticar)
 
 rotasPraticantes.route('/praticante')
     .get(listarPraticantes)
@@ -16,6 +19,6 @@ rotasPraticantes.route('/praticante')
 
 rotasPraticantes.route('/praticante/:codigo')
     .get(buscarPraticantePorCodigo)
-    .delete(removerPraticante)
+    .delete(somenteAdministrador, removerPraticante)
 
 module.exports = { rotasPraticantes }

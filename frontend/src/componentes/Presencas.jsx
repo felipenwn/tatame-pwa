@@ -10,7 +10,7 @@ const formularioVazio = {
 
 const formatarData = data => data ? data.split('-').reverse().join('/') : ''
 
-function Presencas() {
+function Presencas({ usuario }) {
   const [presencas, setPresencas] = useState([])
   const [praticantes, setPraticantes] = useState([])
   const [treinos, setTreinos] = useState([])
@@ -126,7 +126,7 @@ function Presencas() {
                 <td>{formatarData(presenca.data_presenca)}</td>
                 <td>
                   <button className="btn btn-warning btn-sm me-2" onClick={() => editar(presenca)}>Editar</button>
-                  <button className="btn btn-danger btn-sm" onClick={() => remover(presenca.codigo)}>Remover</button>
+                  {usuario.tipo === 'A' && <button className="btn btn-danger btn-sm" onClick={() => remover(presenca.codigo)}>Remover</button>}
                 </td>
               </tr>
             ))}

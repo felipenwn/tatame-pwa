@@ -11,7 +11,7 @@ const formularioVazio = {
   limite_vagas: ''
 }
 
-function Treinos() {
+function Treinos({ usuario }) {
   const [treinos, setTreinos] = useState([])
   const [formulario, setFormulario] = useState(formularioVazio)
   const [mensagem, setMensagem] = useState('')
@@ -123,7 +123,7 @@ function Treinos() {
                 <td>{treino.limite_vagas}</td>
                 <td>
                   <button className="btn btn-warning btn-sm me-2" onClick={() => editar(treino)}>Editar</button>
-                  <button className="btn btn-danger btn-sm" onClick={() => remover(treino.codigo)}>Remover</button>
+                  {usuario.tipo === 'A' && <button className="btn btn-danger btn-sm" onClick={() => remover(treino.codigo)}>Remover</button>}
                 </td>
               </tr>
             ))}

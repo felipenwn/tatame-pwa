@@ -13,7 +13,7 @@ const formularioVazio = {
 
 const formatarData = data => data ? data.split('-').reverse().join('/') : ''
 
-function Praticantes() {
+function Praticantes({ usuario }) {
   const [praticantes, setPraticantes] = useState([])
   const [formulario, setFormulario] = useState(formularioVazio)
   const [mensagem, setMensagem] = useState('')
@@ -126,7 +126,7 @@ function Praticantes() {
                 <td>{formatarData(praticante.data_cadastro)}</td>
                 <td>
                   <button className="btn btn-warning btn-sm me-2" onClick={() => editar(praticante)}>Editar</button>
-                  <button className="btn btn-danger btn-sm" onClick={() => remover(praticante.codigo)}>Remover</button>
+                  {usuario.tipo === 'A' && <button className="btn btn-danger btn-sm" onClick={() => remover(praticante.codigo)}>Remover</button>}
                 </td>
               </tr>
             ))}

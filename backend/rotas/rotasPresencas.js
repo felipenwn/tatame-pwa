@@ -6,8 +6,11 @@ const {
     removerPresenca,
     buscarPresencaPorCodigo
 } = require('../controladores/presencaControlador')
+const { autenticar, somenteAdministrador } = require('../intermediarios/autenticacao')
 
 const rotasPresencas = new Router()
+
+rotasPresencas.use(autenticar)
 
 rotasPresencas.route('/presenca')
     .get(listarPresencas)
@@ -16,6 +19,6 @@ rotasPresencas.route('/presenca')
 
 rotasPresencas.route('/presenca/:codigo')
     .get(buscarPresencaPorCodigo)
-    .delete(removerPresenca)
+    .delete(somenteAdministrador, removerPresenca)
 
 module.exports = { rotasPresencas }

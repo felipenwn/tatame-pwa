@@ -6,8 +6,11 @@ const {
     removerTreino,
     buscarTreinoPorCodigo
 } = require('../controladores/treinoControlador')
+const { autenticar, somenteAdministrador } = require('../intermediarios/autenticacao')
 
 const rotasTreinos = new Router()
+
+rotasTreinos.use(autenticar)
 
 rotasTreinos.route('/treino')
     .get(listarTreinos)
@@ -16,6 +19,6 @@ rotasTreinos.route('/treino')
 
 rotasTreinos.route('/treino/:codigo')
     .get(buscarTreinoPorCodigo)
-    .delete(removerTreino)
+    .delete(somenteAdministrador, removerTreino)
 
 module.exports = { rotasTreinos }
